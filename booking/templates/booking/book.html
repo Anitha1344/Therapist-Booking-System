@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Therapist</title>
+</head>
+<body>
+    <h1>Book Appointment with {{ therapist.name }}</h1>
+    <p><strong>Specialization:</strong> {{ therapist.specialization }}</p>
+    <p><strong>Hospital:</strong> {{ therapist.hospital_name }}</p>
+    <p><strong>Charges:</strong> {{ therapist.charges }}</p>
+    <p><strong>Available Timings:</strong> {{ therapist.available_timings }}</p>
+    <p><strong>Gender:</strong> {{ therapist.gender }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="patient_name">Your Name:</label>
+        <input type="text" id="patient_name" name="patient_name" required><br><br>
+
+        <label for="appointment_date">Preferred Date:</label>
+        <input type="date" id="appointment_date" name="appointment_date" required><br><br>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</body>
+</html>

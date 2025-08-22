@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Therapists</title>
+</head>
+<body>
+    <h1>All Therapists</h1>
+    <a href="{% url 'register_therapist' %}">Register New Therapist</a> |
+    <a href="{% url 'register_patient' %}">Register New Patient</a>
+    <ul>
+        {% for therapist in therapists %}
+            <li>
+                {{ therapist.name }} - {{ therapist.specialty }} - {{ therapist.email }} - {{ therapist.phone }} 
+                - Charges: {{ therapist.charges }} - Gender: {{ therapist.get_gender_display }}
+                - Hospital: {{ therapist.hospital_name }} - Available: {{ therapist.available_from }} to {{ therapist.available_to }}
+            </li>
+        {% empty %}
+            <li>No therapists registered yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
