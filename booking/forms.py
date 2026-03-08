@@ -1,20 +1,30 @@
 from django import forms
 from .models import Therapist, Patient, Booking
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
-# Therapist registration form
+class UserRegisterForm(UserCreationForm):
+    email = forms.EmailField()
+    
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password1', 'password2']
+
 class TherapistForm(forms.ModelForm):
     class Meta:
         model = Therapist
-        fields = '__all__'
+        fields = ['name', 'specialization', 'charges', 'gender', 'hospital_name', 'available_timings', 'bio']
 
-# Patient registration form
 class PatientForm(forms.ModelForm):
     class Meta:
         model = Patient
-        fields = '__all__'
+        fields = ['name', 'email', 'phone']
 
-# Booking form
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
-        fields = '__all__'
+        fields = ['therapist', 'appointment_date', 'appointment_time']
+        widgets = {
+            'appointment_date': forms.DateInput(attrs={'type': 'date'}),
+            'appointment_time': forms.TimeInput(attrs={'type': 'time'}),
+        }
